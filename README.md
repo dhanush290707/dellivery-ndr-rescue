@@ -2,6 +2,23 @@
 
 Multilingual AI NDR (Non-Delivery Report) recovery agent for Dellivery D2C COD shipments, built with FastAPI, Gemini 2.5 Flash (with OpenAI & deterministic fallback support), SQLite/SQLAlchemy, and a React + Tailwind Ops Console & WhatsApp Simulator.
 
+## Live Deployment & Repo Docs
+- **Live App:** https://dellivery-ndr-rescue-128807472952.us-central1.run.app/
+- **Architecture & Data Model:** [`ARCHITECTURE.md`](ARCHITECTURE.md)
+- **Discovery Note:** [`docs/discovery.md`](docs/discovery.md)
+- **TMS API Spec:** [`docs/tms_api_spec.md`](docs/tms_api_spec.md)
+
+## Feature Status & AI Usage Summary
+| Area | Status | Notes |
+| :--- | :--- | :--- |
+| M1–M6 Core (Discovery, TMS Client, Agent, Write-Back, Ops Console, Safety) | Implemented | Full `<=28 rpm` rate limiting, `Idempotency-Key` + `GET` reconciliation, PII masking, `STOP` opt-out |
+| G1 Eval Harness (`eval/run_eval.py`) | Implemented | **300/300 (100%)** across EN, Hinglish, Hindi, Tamil; `0` PII leaks, `0` false promises |
+| G2 Brand Config | Implemented | Live tone, allowed actions, and supported languages for 10 pilot D2C brands |
+| Bonus (+30) | Implemented | Live `GET /v1/pincodes/{pin}` check, native Hindi & Tamil scripts, Outbound Voice TTS/DTMF fallback |
+| LLM Provider & Usage | Active | `gemini-3.5-flash-lite` (~₹0.017/turn, well below ₹10/rescue cap) with automatic `_heuristic_parse` fallback |
+
+*(No login required: open the live URL, click **Provision Demo Tenant & Sync** in the Ops Console to auto-generate a sandbox key, or inspect preloaded eval metrics under **300-Case Eval**.)*
+
 ## Features Implemented
 - **M1 Discovery Note:** [`docs/discovery.md`](docs/discovery.md) (users, current spreadsheet process, 4-week metrics, scope/non-scope, risks).
 - **M2 Resilient TMS Client:** Per-key `<= 28 req/min` sliding-window rate limiter, `429 Retry-After` & `5xx` exponential backoff, paginated `GET /v1/ndr` poller + `POST /api/webhooks/tms`, and `Idempotency-Key` + `GET /v1/shipments/{awb}` dropped-response reconciliation.
