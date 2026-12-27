@@ -1,0 +1,27 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+
+# Node / Frontend
+frontend/node_modules/
+frontend/dist/
+
+# Env & local artifacts
+.env
+.env.local
+.env.*.local
+*.log
+*.zip
+.DS_Store
+/tmp/
+1797841775583-dellivery_pack_v1.1/
